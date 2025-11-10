@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Derivadas Finitas y Métodos de Integración Numérica</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">Análisis Numérico</h1>
+            <ul class="nav-menu">
+                <li><a href="#teoria">Teoría</a></li>
+                <li><a href="#demo">Demostración</a></li>
+                <li><a href="#caso">Caso de Estudio</a></li>
+                <li><a href="#solucion">Solución</a></li>
+                <li><a href="#comparacion">Comparación</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <h1>Derivadas Finitas y Métodos de Integración Numérica</h1>
+            <p>Aplicación al Análisis de Consumo Energético en Valledupar</p>
+        </div>
+    </header>
+
+    <!-- Sección 1: Contextualización Teórica -->
+    <section id="teoria" class="section">
+        <div class="container">
+            <h2>Contextualización Teórica</h2>
+            
+            <div class="theory-grid">
+                <div class="theory-card">
+                    <h3>Marco Conceptual</h3>
+                    <p>Los <strong>métodos numéricos</strong> son técnicas matemáticas que permiten resolver problemas que no tienen solución analítica exacta o cuando esta es muy compleja de obtener.</p>
+                    
+                    <h4>Derivadas Finitas</h4>
+                    <p>Las derivadas finitas aproximan la derivada de una función mediante diferencias entre valores discretos:</p>
+                    <ul>
+                        <li><strong>Diferencia hacia adelante:</strong> \(f'(x) \approx \frac{f(x+h) - f(x)}{h}\)</li>
+                        <li><strong>Diferencia hacia atrás:</strong> \(f'(x) \approx \frac{f(x) - f(x-h)}{h}\)</li>
+                        <li><strong>Diferencia central:</strong> \(f'(x) \approx \frac{f(x+h) - f(x-h)}{2h}\)</li>
+                    </ul>
+
+                    <h4>Métodos de Integración Numérica</h4>
+                    <p>Permiten calcular el valor aproximado de una integral definida:</p>
+                    <ul>
+                        <li><strong>Regla del Trapecio:</strong> Aproxima el área bajo la curva mediante trapecios</li>
+                        <li><strong>Regla de Simpson:</strong> Utiliza parábolas para aproximar segmentos de la función</li>
+                        <li><strong>Método del Rectángulo:</strong> Usa rectángulos para aproximar el área</li>
+                    </ul>
+                </div>
+
+                <div class="theory-card">
+                    <h3>Fundamentos Teóricos</h3>
+                    
+                    <h4>Error en Derivadas Finitas</h4>
+                    <p>El error de truncamiento depende del paso \(h\) y del método utilizado:</p>
+                    <p>\(Error = O(h)\) para diferencias hacia adelante/atrás</p>
+                    <p>\(Error = O(h^2)\) para diferencias centrales</p>
+
+                    <h4>Regla del Trapecio</h4>
+                    <p>Para un intervalo [a,b] dividido en n subintervalos:</p>
+                    <p>\(\int_a^b f(x)dx \approx \frac{h}{2}[f(x_0) + 2\sum_{i=1}^{n-1}f(x_i) + f(x_n)]\)</p>
+                    <p>donde \(h = \frac{b-a}{n}\)</p>
+
+                    <h4>Regla de Simpson 1/3</h4>
+                    <p>Requiere número par de subintervalos:</p>
+                    <p>\(\int_a^b f(x)dx \approx \frac{h}{3}[f(x_0) + 4\sum_{impar}f(x_i) + 2\sum_{par}f(x_i) + f(x_n)]\)</p>
+                </div>
+
+                <div class="theory-card">
+                    <h3>Importancia en la Ingeniería</h3>
+                    <p>Los métodos numéricos son fundamentales en ingeniería para:</p>
+                    <ul>
+                        <li><strong>Análisis de datos:</strong> Calcular tasas de cambio instantáneas a partir de datos discretos</li>
+                        <li><strong>Consumo energético:</strong> Integrar curvas de demanda para obtener consumo total</li>
+                        <li><strong>Modelado de sistemas:</strong> Resolver ecuaciones diferenciales que describen sistemas físicos</li>
+                        <li><strong>Optimización:</strong> Encontrar máximos y mínimos en funciones complejas</li>
+                        <li><strong>Predicción:</strong> Estimar comportamientos futuros basados en tendencias</li>
+                    </ul>
+                    <div class="highlight-box">
+                        <p>En el contexto energético, permiten analizar patrones de consumo, predecir demandas y optimizar la distribución de recursos.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Sección 2: Demostración del Problema Genérico -->
+    <section id="demo" class="section bg-light">
+        <div class="container">
+            <h2>Demostración del Problema Genérico</h2>
+            
+            <div class="demo-container">
+                <h3>Ejemplo: Análisis de una Función de Consumo</h3>
+                <p>Consideremos una función de consumo energético simplificada: \(f(t) = 100 + 50\sin(\frac{\pi t}{12})\)</p>
+                
+                <div class="demo-grid">
+                    <div class="demo-card">
+                        <h4>Paso 1: Definir el Problema</h4>
+                        <p>Queremos calcular:</p>
+                        <ul>
+                            <li>La tasa de cambio del consumo en t = 6 horas (derivada)</li>
+                            <li>El consumo total en 24 horas (integral)</li>
+                        </ul>
+                    </div>
+
+                    <div class="demo-card">
+                        <h4>Paso 2: Derivada Numérica</h4>
+                        <p>Usando diferencia central con h = 0.1:</p>
+                        <p>\(f'(6) \approx \frac{f(6.1) - f(5.9)}{0.2}\)</p>
+                        <div class="code-block">
+                            <code>
+f(6.1) = 100 + 50*sin(π*6.1/12) = 143.27
+f(5.9) = 100 + 50*sin(π*5.9/12) = 142.73
+f'(6) ≈ (143.27 - 142.73)/0.2 = 2.7 kW/hora
+                            </code>
+                        </div>
+                    </div>
+
+                    <div class="demo-card">
+                        <h4>Paso 3: Integral Numérica (Trapecio)</h4>
+                        <p>Con n = 24 subintervalos (1 por hora):</p>
+                        <div class="code-block">
+                            <code>
+h = 24/24 = 1
+Suma = f(0) + 2*[f(1)+f(2)+...+f(23)] + f(24)
+Integral ≈ (h/2) * Suma ≈ 2,400 kWh
+                            </code>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="visualization">
+                    <h4>Visualización Interactiva</h4>
+                    <canvas id="demoChart"></canvas>
+                </div>
+
+                <div class="considerations">
+                    <h4>Consideraciones Principales</h4>
+                    <div class="consideration-grid">
+                        <div class="consideration-item">
+                            <strong>Tamaño del paso (h):</strong>
+                            <p>Un h muy grande aumenta el error, uno muy pequeño puede causar errores de redondeo</p>
+                        </div>
+                        <div class="consideration-item">
+                            <strong>Número de subintervalos:</strong>
+                            <p>Más subintervalos generalmente mejoran la precisión pero aumentan el costo computacional</p>
+                        </div>
+                        <div class="consideration-item">
+                            <strong>Tipo de método:</strong>
+                            <p>Simpson es más preciso que Trapecio, pero requiere número par de subintervalos</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="caso" class="section">
+        <div class="container">
+            <h2>Estudio de Caso: Consumo de Energía en Valledupar</h2>
+            
+            <div class="case-header">
+                <div class="avatar-container">
+                    <div class="avatar">
+                        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="100" cy="80" r="40" fill="#FFB74D"/>
+                            <circle cx="85" cy="75" r="5" fill="#333"/>
+                            <circle cx="115" cy="75" r="5" fill="#333"/>
+                            <path d="M 80 95 Q 100 105 120 95" stroke="#333" stroke-width="3" fill="none"/>
+                            <rect x="60" y="120" width="80" height="60" rx="10" fill="#42A5F5"/>
+                            <circle cx="100" cy="150" r="8" fill="#FFD54F"/>
+                        </svg>
+                    </div>
+                    <div class="avatar-speech">         
+                        <h3>EcoVallen</h3>
+                        <p>"Hola, soy EcoVallen, tu asesor. Necesitamos analizar el consumo energético de Valledupar para entender las variaciones y optimizar el servicio."</p>
+                    </div>
+                </div>
+                <div class="video-container">
+                    <video width="100%" controls>
+                        <source src="archivos/Ahorra Energía Valledupar.mp4" type="video/mp4">
+                        Tu navegador no soporta el elemento de video.
+                    </video>
+                </div>
+
+            </div>
+            <div class="case-description">
+                <h3>Descripción del Caso</h3>
+                <div class="problem-statement">
+                    <h4>Problemática</h4>
+                    <p>A lo largo del tiempo se ha generado un aporte significativo en el mundo dentro del campo social, siendo que estos mismos agentes establezcan un tipo de herramientas y beneficios que brindan las ramas científicas. La ciudad de Valledupar se deriva en estos casos como uno de los mayores agentes consumidores de electricidad en comparación a otras ciudades del país.</p>
+                    
+                    <p>Generando una alta tasa de valores de consumo de kilovatios (kW), trayendo problemáticas sociales hacia la empresa Afinia, acabando con la confianza de los vallenatos y dañando su reputación, debido a no lograr una calidad de vida equilibrada económicamente.</p>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h4>Sincelejo</h4>
+                            <p class="stat-number">37.19%</p>
+                            <p>Variación anual</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>Montería</h4>
+                            <p class="stat-number">37.00%</p>
+                            <p>Variación anual</p>
+                        </div>
+                        <div class="stat-card highlight">
+                            <h4>Valledupar</h4>
+                            <p class="stat-number">36.84%</p>
+                            <p>Variación anual</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>Riohacha</h4>
+                            <p class="stat-number">33.92%</p>
+                            <p>Variación anual</p>
+                        </div>
+                        <div class="stat-card">
+                            <h4>Barranquilla</h4>
+                            <p class="stat-number">32.08%</p>
+                            <p>Variación anual</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="variables">
+                    <h4>Variables Involucradas</h4>
+                    <ul>
+                        <li><strong>Tiempo (t):</strong> Medido en horas del día (0-24)</li>
+                        <li><strong>Consumo C(t):</strong> Potencia consumida en kW en función del tiempo</li>
+                        <li><strong>Tasa de cambio dC/dt:</strong> Variación instantánea del consumo</li>
+                        <li><strong>Consumo total:</strong> Integral del consumo en un período \(\int_0^{24} C(t)dt\)</li>
+                        <li><strong>Temperatura T(t):</strong> Afecta el uso de aire acondicionado</li>
+                        <li><strong>Población (P):</strong> Número de usuarios conectados</li>
+                    </ul>
+                </div>
+
+                <div class="restrictions">
+                    <h4>Restricciones y Condiciones</h4>
+                    <ul>
+                        <li>Datos de consumo recopilados cada hora (24 puntos por día)</li>
+                        <li>Rango de consumo: 800 - 2000 kW aproximadamente</li>
+                        <li>Horas pico: 12:00-14:00 y 18:00-22:00 (mayor consumo)</li>
+                        <li>Horas valle: 02:00-06:00 (menor consumo)</li>
+                        <li>Temperatura promedio: 28-38°C (influye en consumo de AC)</li>
+                        <li>Precisión requerida: Error menor al 5%</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="solucion" class="section bg-light">
+        <div class="container">
+            <h2>Solución del Estudio de Caso</h2>
+
+            <div class="solution-container">
+                <div class="video-section">
+                    <h3>Videos Explicativos</h3>
+                    <div class="video-grid">
+                        <div class="video-card">
+                            <h4>Parte 1: Aplicación de Derivadas Finitas</h4>
+                            <div class="video-placeholder">
+                                <iframe width="560" height="315" src="https://www.youtube.com/embed/T6Bg6XG8Neo?si=Pve7VWhEJC-pBS3e" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                        <div class="video-card">
+                            <h4>Parte 2: Métodos de Integración Numérica</h4>
+                            <div class="video-placeholder">
+                                <iframe width="560" height="315" src="https://www.youtube.com/embed/u9oIRXSbeRE?si=e1G2eKlur0K-GbLI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="process-section">
+                    <h3>Proceso de Resolución</h3>
+                    
+                    <div class="step-container">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4>Recopilación de Datos</h4>
+                                <p>Datos reales simulados de consumo energético en Valledupar durante 24 horas:</p>
+                                <div id="dataTable"></div>
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4>Cálculo de Derivadas Finitas</h4>
+                                <p>Calculamos la tasa de cambio del consumo usando los tres métodos:</p>
+                                <div class="calculator-box">
+                                    <label>Selecciona hora para calcular derivada:</label>
+                                    <select id="hourSelect">
+                                        <option value="6">6:00 AM</option>
+                                        <option value="12" selected>12:00 PM</option>
+                                        <option value="18">6:00 PM</option>
+                                        <option value="20">8:00 PM</option>
+                                    </select>
+                                    <button onclick="calculateDerivative()">Calcular Derivada</button>
+                                    <div id="derivativeResults"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4>Cálculo de Integrales Numéricas</h4>
+                                <p>Calculamos el consumo total de energía en kWh:</p>
+                                <div class="calculator-box">
+                                    <label>Número de subintervalos:</label>
+                                    <select id="intervalsSelect">
+                                        <option value="12">12 (cada 2 horas)</option>
+                                        <option value="24" selected>24 (cada 1 hora)</option>
+                                        <option value="48">48 (cada 30 min)</option>
+                                    </select>
+                                    <button onclick="calculateIntegral()">Calcular Integral</button>
+                                    <div id="integralResults"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="results-section">
+                    <h3>Resultados y Análisis</h3>
+                    
+                    <div class="results-grid">
+                        <div class="result-card">
+                            <h4>Consumo Total Diario</h4>
+                            <canvas id="consumptionChart"></canvas>
+                            <div id="totalConsumption"></div>
+                        </div>
+
+                        <div class="result-card">
+                            <h4>Tasas de Cambio</h4>
+                            <canvas id="derivativeChart"></canvas>
+                            <div class="analysis-text">
+                                <p><strong>Interpretación:</strong></p>
+                                <ul>
+                                    <li>Picos positivos (6-8 AM, 5-7 PM): Incremento rápido de demanda</li>
+                                    <li>Picos negativos (2-4 AM, 11 PM-1 AM): Reducción de consumo</li>
+                                    <li>Zonas de alta demanda requieren mayor capacidad de generación</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="insights">
+                        <h4>Conclusiones del Análisis</h4>
+                        <div class="insight-grid">
+                            <div class="insight-card">
+                                <h5>Patrón de Consumo</h5>
+                                <p>El consumo sigue un patrón bimodal con picos al mediodía y en la noche, relacionados con actividades humanas y temperatura.</p>
+                            </div>
+                            <div class="insight-card">
+                                <h5>Variación del 36.84%</h5>
+                                <p>El alto porcentaje de variación indica fluctuaciones significativas que requieren planificación cuidadosa de la capacidad.</p>
+                            </div>
+                            <div class="insight-card">
+                                <h5>Oportunidades de Optimización</h5>
+                                <p>Implementar tarifas diferenciadas por horario podría incentivar el consumo en horas valle y reducir la carga en horas pico.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 5: Infografías y Comparación -->
+    <section id="comparacion" class="section">
+        <div class="container">
+            <h2>Infografías y Comparación de Métodos</h2>
+
+            <div class="infographic-section">
+                <h3>Infografía: Derivadas Finitas</h3>
+                <div class="infographic-container">
+                    <div class="infographic-card">
+                        <h4>Diferencia Hacia Adelante</h4>
+                        <div class="formula-box">
+                            <p>\(f'(x_i) \approx \frac{f(x_{i+1}) - f(x_i)}{h}\)</p>
+                        </div>
+                        <div class="infographic-content">
+                            <div class="pros-cons">
+                                <div class="pros">
+                                    <h5>Ventajas</h5>
+                                    <ul>
+                                        <li>Simple de implementar</li>
+                                        <li>Requiere solo dos puntos</li>
+                                        <li>Útil al inicio del intervalo</li>
+                                    </ul>
+                                </div>
+                                <div class="cons">
+                                    <h5>Desventajas</h5>
+                                    <ul>
+                                        <li>Error O(h)</li>
+                                        <li>Menos precisa</li>
+                                        <li>Sesgo hacia adelante</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="infographic-card">
+                        <h4>Diferencia Central</h4>
+                        <div class="formula-box">
+                            <p>\(f'(x_i) \approx \frac{f(x_{i+1}) - f(x_{i-1})}{2h}\)</p>
+                        </div>
+                        <div class="infographic-content">
+                            <div class="pros-cons">
+                                <div class="pros">
+                                    <h5>Ventajas</h5>
+                                    <ul>
+                                        <li>Mayor precisión</li>
+                                        <li>Error O(h²)</li>
+                                        <li>Simétrica</li>
+                                    </ul>
+                                </div>
+                                <div class="cons">
+                                    <h5>Desventajas</h5>
+                                    <ul>
+                                        <li>Requiere tres puntos</li>
+                                        <li>No funciona en extremos</li>
+                                        <li>Mayor costo computacional</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="infographic-card">
+                        <h4>Diferencia Hacia Atrás</h4>
+                        <div class="formula-box">
+                            <p>\(f'(x_i) \approx \frac{f(x_i) - f(x_{i-1})}{h}\)</p>
+                        </div>
+                        <div class="infographic-content">
+                            <div class="pros-cons">
+                                <div class="pros">
+                                    <h5>Ventajas</h5>
+                                    <ul>
+                                        <li>Simple de implementar</li>
+                                        <li>Requiere solo dos puntos</li>
+                                        <li>Útil al final del intervalo</li>
+                                    </ul>
+                                </div>
+                                <div class="cons">
+                                    <h5>Desventajas</h5>
+                                    <ul>
+                                        <li>Error O(h)</li>
+                                        <li>Menos precisa</li>
+                                        <li>Sesgo hacia atrás</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="infographic-section">
+                <h3>Infografía: Métodos de Integración</h3>
+                <div class="infographic-container">
+                    <div class="infographic-card">
+                        <h4>Regla del Rectángulo</h4>
+                        <div class="formula-box">
+                            <p>\(\int_a^b f(x)dx \approx h \sum_{i=0}^{n-1} f(x_i)\)</p>
+                        </div>
+                        <div class="visual-method">
+                            <svg viewBox="0 0 200 100" class="method-svg">
+                                <path d="M 20 80 Q 60 20 100 40 T 180 80" stroke="#333" fill="none" stroke-width="2"/>
+                                <rect x="20" y="60" width="30" height="20" fill="#FF6B6B" opacity="0.6"/>
+                                <rect x="50" y="30" width="30" height="50" fill="#FF6B6B" opacity="0.6"/>
+                                <rect x="80" y="40" width="30" height="40" fill="#FF6B6B" opacity="0.6"/>
+                                <rect x="110" y="50" width="30" height="30" fill="#FF6B6B" opacity="0.6"/>
+                                <rect x="140" y="65" width="30" height="15" fill="#FF6B6B" opacity="0.6"/>
+                            </svg>
+                            <p class="accuracy">Precisión: Baja | Error: O(h)</p>
+                        </div>
+                    </div>
+
+                    <div class="infographic-card highlight-method">
+                        <h4>Regla del Trapecio</h4>
+                        <div class="formula-box">
+                            <p>\(\int_a^b f(x)dx \approx \frac{h}{2}[f(x_0) + 2\sum_{i=1}^{n-1}f(x_i) + f(x_n)]\)</p>
+                        </div>
+                        <div class="visual-method">
+                            <svg viewBox="0 0 200 100" class="method-svg">
+                                <path d="M 20 80 Q 60 20 100 40 T 180 80" stroke="#333" fill="none" stroke-width="2"/>
+                                <polygon points="20,80 20,60 50,30 50,80" fill="#4ECDC4" opacity="0.6"/>
+                                <polygon points="50,80 50,30 80,40 80,80" fill="#4ECDC4" opacity="0.6"/>
+                                <polygon points="80,80 80,40 110,50 110,80" fill="#4ECDC4" opacity="0.6"/>
+                                <polygon points="110,80 110,50 140,65 140,80" fill="#4ECDC4" opacity="0.6"/>
+                                <polygon points="140,80 140,65 170,75 170,80" fill="#4ECDC4" opacity="0.6"/>
+                            </svg>
+                            <p class="accuracy">Precisión: Media | Error: O(h²)</p>
+                        </div>
+                    </div>
+
+                    <div class="infographic-card highlight-method">
+                        <h4>Regla de Simpson</h4>
+                        <div class="formula-box">
+                            <p>\(\int_a^b f(x)dx \approx \frac{h}{3}[f(x_0) + 4\sum_{impar}f(x_i) + 2\sum_{par}f(x_i) + f(x_n)]\)</p>
+                        </div>
+                        <div class="visual-method">
+                            <svg viewBox="0 0 200 100" class="method-svg">
+                                <path d="M 20 80 Q 60 20 100 40 T 180 80" stroke="#333" fill="none" stroke-width="2"/>
+                                <path d="M 20 60 Q 50 25 80 40" fill="#95E1D3" opacity="0.6"/>
+                                <path d="M 80 40 Q 110 50 140 65" fill="#95E1D3" opacity="0.6"/>
+                                <path d="M 140 65 Q 155 72 170 75" fill="#95E1D3" opacity="0.6"/>
+                                <rect x="20" y="40" width="150" height="40" fill="#95E1D3" opacity="0.3"/>
+                            </svg>
+                            <p class="accuracy">Precisión: Alta | Error: O(h⁴)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="comparison-section">
+                <h3>Tabla Comparativa de Métodos</h3>
+                <div class="table-container">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Método</th>
+                                <th>Error</th>
+                                <th>Complejidad</th>
+                                <th>Precisión</th>
+                                <th>Requisitos</th>
+                                <th>Aplicación al Caso</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Diferencia Adelante</strong></td>
+                                <td>O(h)</td>
+                                <td>Baja</td>
+                                <td>⭐⭐</td>
+                                <td>2 puntos</td>
+                                <td>Predicción consumo próxima hora</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Diferencia Central</strong></td>
+                                <td>O(h²)</td>
+                                <td>Baja</td>
+                                <td>⭐⭐⭐⭐</td>
+                                <td>3 puntos</td>
+                                <td>Análisis de tasas de cambio horarias</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Diferencia Atrás</strong></td>
+                                <td>O(h)</td>
+                                <td>Baja</td>
+                                <td>⭐⭐</td>
+                                <td>2 puntos</td>
+                                <td>Análisis retrospectivo</td>
+                            </tr>
+                            <tr class="highlight-row">
+                                <td><strong>Regla del Rectángulo</strong></td>
+                                <td>O(h)</td>
+                                <td>Muy Baja</td>
+                                <td>⭐⭐</td>
+                                <td>n puntos</td>
+                                <td>Estimación rápida consumo total</td>
+                            </tr>
+                            <tr class="highlight-row">
+                                <td><strong>Regla del Trapecio</strong></td>
+                                <td>O(h²)</td>
+                                <td>Baja</td>
+                                <td>⭐⭐⭐⭐</td>
+                                <td>n+1 puntos</td>
+                                <td>Cálculo consumo diario estándar</td>
+                            </tr>
+                            <tr class="highlight-row">
+                                <td><strong>Regla de Simpson</strong></td>
+                                <td>O(h⁴)</td>
+                                <td>Media</td>
+                                <td>⭐⭐⭐⭐⭐</td>
+                                <td>n+1 puntos (n par)</td>
+                                <td>Facturación precisa mensual</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="comparison-results">
+                    <h4>Resultados Comparativos para el Caso de Valledupar</h4>
+                    <div id="comparisonChart"></div>
+                    <div id="comparisonData"></div>
+                </div>
+            </div>
+
+            <div class="algorithm-section">
+                <h3>Algoritmos Personalizados</h3>
+                
+                <div class="algorithm-grid">
+                    <div class="algorithm-card">
+                        <h4>Algoritmo: Derivadas Finitas</h4>
+                        <div class="code-block">
+<pre><code>function calcularDerivadas(datos, h) {
+    let derivadas = {
+        adelante: [],
+        atras: [],
+        central: []
+    };
+    
+    for (let i = 0; i < datos.length; i++) {
+        // Diferencia hacia adelante
+        if (i < datos.length - 1) {
+            derivadas.adelante[i] = 
+                (datos[i+1] - datos[i]) / h;
+        }
+        
+        // Diferencia hacia atrás
+        if (i > 0) {
+            derivadas.atras[i] = 
+                (datos[i] - datos[i-1]) / h;
+        }
+        
+        // Diferencia central
+        if (i > 0 && i < datos.length - 1) {
+            derivadas.central[i] = 
+                (datos[i+1] - datos[i-1]) / (2*h);
+        }
+    }
+    
+    return derivadas;
+}</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="algorithm-card">
+                        <h4>Algoritmo: Regla del Trapecio</h4>
+                        <div class="code-block">
+<pre><code>function reglaTrapecio(datos, a, b) {
+    let n = datos.length - 1;
+    let h = (b - a) / n;
+    
+    let suma = datos[0] + datos[n];
+    
+    for (let i = 1; i < n; i++) {
+        suma += 2 * datos[i];
+    }
+    
+    let integral = (h / 2) * suma;
+    
+    return {
+        valor: integral,
+        error_estimado: calcularError(h, n)
+    };
+}</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="algorithm-card">
+                        <h4>Algoritmo: Regla de Simpson</h4>
+                        <div class="code-block">
+<pre><code>function reglaSimpson(datos, a, b) {
+    let n = datos.length - 1;
+    
+    if (n % 2 !== 0) {
+        throw new Error(
+            "Simpson requiere número par de intervalos"
+        );
+    }
+    
+    let h = (b - a) / n;
+    let suma = datos[0] + datos[n];
+    
+    for (let i = 1; i < n; i++) {
+        if (i % 2 === 1) {
+            suma += 4 * datos[i]; // Impares
+        } else {
+            suma += 2 * datos[i]; // Pares
+        }
+    }
+    
+    let integral = (h / 3) * suma;
+    
+    return {
+        valor: integral,
+        error_estimado: calcularError(h, n)
+    };
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Bibliografía -->
+    <section id="bibliografia" class="section bg-light">
+        <div class="container">
+            <h2>Bibliografía</h2>
+            <div class="bibliography">
+                <ol>
+                    <li>
+                        Burden, R. L., & Faires, J. D. (2022). <em>Análisis Numérico</em> (10ª ed.). Cengage Learning.
+                    </li>
+                    <li>
+                        Chapra, S. C., & Canale, R. P. (2021). <em>Métodos Numéricos para Ingenieros</em> (8ª ed.). McGraw-Hill Education.
+                    </li>
+                    <li>
+                        El Pilón. (2025). <em>Variaciones en el servicio de electricidad en la región Caribe colombiana</em>. https://www.elpilon.com.co
+                    </li>
+                    <li>
+                        Kiusalaas, J. (2023). <em>Numerical Methods in Engineering with Python 3</em>. Cambridge University Press.
+                    </li>
+                    <li>
+                        Mathews, J. H., & Fink, K. D. (2020). <em>Métodos Numéricos con MATLAB</em> (4ª ed.). Pearson Education.
+                    </li>
+                    <li>
+                        Press, W. H., et al. (2021). <em>Numerical Recipes: The Art of Scientific Computing</em> (4ª ed.). Cambridge University Press.
+                    </li>
+                    <li>
+                        Stoer, J., & Bulirsch, R. (2023). <em>Introduction to Numerical Analysis</em> (3ª ed.). Springer.
+                    </li>
+                    <li>
+                        Unidad de Planeación Minero Energética - UPME. (2024). <em>Plan Energético Nacional 2020-2050</em>. Ministerio de Minas y Energía de Colombia.
+                    </li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Estudio De Caso | Fundación Universitaria Del Arean Andina</p>
+            <p>Aplicación Diferenciación Y Integración numérica al análisis energético</p>
+	<p>Integrantes: Armando Torres, Cristian Verjel, Carlos Mestre, Jorge Montes</p>
+        </div>
+    </footer>
+
+    <script src="algorithms.js"></script>
+    <script src="visualizations.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
